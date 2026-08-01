@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 1rem;
+
+  /* Core RITHI OS palette */
+  --background: 240 10% 3.5%;        /* #09090B */
+  --foreground: 240 10% 96%;
+
+  --surface: 240 8% 7%;
+  --surface-2: 240 8% 10%;
+  --surface-border: 240 6% 18%;
+
+  --primary: 262 83% 58%;            /* #7C3AED */
+  --primary-foreground: 0 0% 100%;
+
+  --accent: 189 94% 43%;             /* #06B6D4 */
+  --accent-foreground: 0 0% 100%;
+
+  --success: 142 71% 45%;            /* #22C55E */
+  --warning: 38 92% 50%;             /* #F59E0B */
+  --danger: 0 84% 60%;               /* #EF4444 */
+
+  --card: 240 8% 7%;
+  --card-foreground: 240 10% 96%;
+
+  --popover: 240 8% 8%;
+  --popover-foreground: 240 10% 96%;
+
+  --muted: 240 6% 15%;
+  --muted-foreground: 240 5% 64%;
+
+  --border: 240 6% 16%;
+  --input: 240 6% 16%;
+  --ring: 262 83% 58%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --secondary: 240 6% 12%;
+  --secondary-foreground: 240 10% 96%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-surface: hsl(var(--surface));
+  --color-surface-2: hsl(var(--surface-2));
+  --color-surface-border: hsl(var(--surface-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --animate-in: enter 0.2s ease-out;
+  --animate-out: exit 0.15s ease-in;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes exit {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+code, kbd, pre, samp {
+  font-family: var(--font-mono);
+}
+
+/* Ambient background gradients — the "OS" backdrop */
+.rithi-canvas {
+  position: relative;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, hsl(var(--primary) / 0.16), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, hsl(var(--accent) / 0.14), transparent 55%),
+    radial-gradient(800px 800px at 50% 120%, hsl(var(--primary) / 0.08), transparent 60%),
+    hsl(var(--background));
+}
+
+/* Glassmorphism surface */
+.glass {
+  background: hsl(var(--surface) / 0.6);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid hsl(var(--surface-border) / 0.6);
+}
+
+.glass-strong {
+  background: hsl(var(--surface-2) / 0.75);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid hsl(var(--surface-border) / 0.7);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.border-gradient {
+  position: relative;
+  border-radius: var(--radius-xl);
+}
+
+.glow-primary {
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.25), 0 8px 32px -8px hsl(var(--primary) / 0.35);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.375rem;
+  background: hsl(var(--muted) / 0.6);
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+/* react-big-calendar dark theme overrides */
+.rithi-calendar .rbc-calendar {
+  color: hsl(var(--foreground));
+}
+.rithi-calendar .rbc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.rithi-calendar .rbc-toolbar button {
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--surface) / 0.6);
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.65rem;
+  padding: 0.35rem 0.8rem;
+}
+.rithi-calendar .rbc-toolbar button:hover {
+  background: hsl(var(--surface-2) / 0.8);
+  color: hsl(var(--foreground));
+}
+.rithi-calendar .rbc-toolbar button.rbc-active {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  color: white;
+  border-color: transparent;
+}
+.rithi-calendar .rbc-toolbar-label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.rithi-calendar .rbc-month-view,
+.rithi-calendar .rbc-time-view,
+.rithi-calendar .rbc-agenda-view {
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.rithi-calendar .rbc-header {
+  background: hsl(var(--surface) / 0.6);
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.5rem 0;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+.rithi-calendar .rbc-day-bg,
+.rithi-calendar .rbc-month-row,
+.rithi-calendar .rbc-time-content,
+.rithi-calendar .rbc-time-header-content,
+.rithi-calendar .rbc-timeslot-group,
+.rithi-calendar .rbc-time-gutter,
+.rithi-calendar .rbc-agenda-table {
+  border-color: hsl(var(--border)) !important;
+  background: transparent;
+}
+.rithi-calendar .rbc-off-range-bg {
+  background: hsl(var(--surface) / 0.4);
+}
+.rithi-calendar .rbc-today {
+  background: hsl(var(--primary) / 0.1);
+}
+.rithi-calendar .rbc-event {
+  border: none;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+}
+.rithi-calendar .rbc-show-more {
+  background: transparent;
+  color: hsl(var(--accent));
+}
+.rithi-calendar .rbc-agenda-table thead {
+  color: hsl(var(--muted-foreground));
+}
+.rithi-calendar .rbc-agenda-date-cell,
+.rithi-calendar .rbc-agenda-time-cell,
+.rithi-calendar .rbc-agenda-event-cell {
+  padding: 0.5rem;
+}
